@@ -24,7 +24,7 @@ The Store version of Fly is signed and certified by Microsoft. If your browser r
 
 ## 2. What is the proper way to install the MSI?
 
-If Fly Photos is already installed on your PC, **uninstall it first** before running the new installer. This is the cleanest upgrade path. Your settings are preserved — uninstalling Fly does not touch them.
+If Fly Photos is already installed on your PC, **uninstall it first** before running the new installer. This is the cleanest upgrade path. Your settings are preserved — uninstalling Fly does not touch them. [**From version 2.6.0, uninstalling current version before installing new is not needed.**]
 
 ### Files Fly leaves behind after uninstall
 
