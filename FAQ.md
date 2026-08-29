@@ -200,7 +200,28 @@ Set both sliders to their minimum values for the lowest memory footprint, at the
 
 This is an extremely rare issue that was reported by users who use third-party tools to style or theme the Windows UI and context menus. It does not occur under normal Windows usage. The issue has been fixed in recent versions of Fly.
 
-If you are still seeing it, see [issue #37](https://github.com/riyasy/FlyPhotos/issues/37) for details — in particular [this comment](https://github.com/riyasy/FlyPhotos/issues/37#issuecomment-3619370161) has a workaround.
+If you still hit it, Fly can show the right-click menu from a **separate helper process** instead of from inside Fly itself. A crash in the menu then takes down only the helper, leaving Fly running. This is off by default and there is no button for it in Settings - set it up as follows:
+
+**1. Get the helper executable.** It is not part of the installer (an unsigned standalone `.exe` triggers antivirus warnings for some users). Download the build matching your PC from the repository:
+
+- [FlyContextMenuHelper.exe - x64](https://github.com/riyasy/FlyPhotos/tree/main/Misc/%2337/x64)
+- [FlyContextMenuHelper.exe - ARM64](https://github.com/riyasy/FlyPhotos/tree/main/Misc/%2337/ARM64)
+
+**2. Copy it next to `FlyPhotos.exe`** in the installation folder, normally `C:\Program Files\FlyPhotos\`. Windows will ask for administrator permission.
+
+**3. Turn the setting on.** Close Fly, open `%LOCALAPPDATA%\FlyPhotos\usersettings.json` in a text editor, and change:
+
+```json
+"UseExternalExeForContextMenu": true
+```
+
+**4. Start Fly.** The helper launches by itself on the first right-click and closes when Fly closes.
+
+If the menu does not appear at all, the helper is most likely missing from the installation folder - check the log in `%TEMP%\FlyPhotos` for `ContextMenu helper window not found`. To go back to the normal behaviour, set the value to `false` again.
+
+Because the helper is unsigned, SmartScreen or your antivirus may warn about it the first time it runs.
+
+see [issue #37](https://github.com/riyasy/FlyPhotos/issues/37) for details 
 
 ---
 
