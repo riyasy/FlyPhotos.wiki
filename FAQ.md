@@ -236,3 +236,13 @@ It contains all the text displayed in Fly. Translate the values into your langua
 
 **If that sounds too technical**, raise a ticket on [GitHub](https://github.com/riyasy/FlyPhotos/issues) and the developer will send you an online spreadsheet you can fill in directly.
 
+---
+
+## 12. Fly 2.9 or later crashes at startup with an "immediate exception" / "fail fast" error
+
+From version 2.9.0, Fly is built on .NET 11, which needs an x64 CPU that supports the **SSSE3, SSE4.1, SSE4.2 and POPCNT** instruction sets (roughly Intel from 2008 or AMD from 2011 onward). On an older CPU, Fly stops right at launch with an error like *"A fail-fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately."* ARM64 PCs are not affected.
+
+Version 2.8.0 is the last regular release that runs on these CPUs. If you need a newer version, raise a ticket on [GitHub](https://github.com/riyasy/FlyPhotos/issues) with your CPU model. A separate build on .NET 10 can be made on request. These builds take extra time and effort, so they are not part of the regular releases.
+
+See [issue #287](https://github.com/riyasy/FlyPhotos/issues/287) for details.
+
