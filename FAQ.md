@@ -279,3 +279,16 @@ If none of the above helps, raise a ticket on [GitHub](https://github.com/riyasy
 - **Event Viewer** → Windows Logs → Application: the **Error** event (ID 1000 or 1026) at the time of the crash. Copy the "Faulting module name" and "Exception code" lines.
 - The log file from `%TEMP%\FlyPhotos\FlyPhotos.log`.
 - What you were viewing: formats, roughly how many megapixels, and how many files in the folder.
+
+---
+
+## 14. WebP images show "Invalid File" but other formats open fine
+
+Fly opens WebP through Windows' own WebP codec. On some PCs that codec is missing, often on work computers where the Microsoft Store is restricted. Every .webp then shows "Invalid File" while JPEG, PNG and other formats still open. See [issue #159](https://github.com/riyasy/FlyPhotos/issues/159) and [issue #249](https://github.com/riyasy/FlyPhotos/issues/249).
+
+**Check:** open the same file in the Microsoft Photos app. If Photos can't open it either, the codec is missing.
+
+**Fix:** install the **WebP Image Extension** from the Microsoft Store:
+[https://apps.microsoft.com/detail/9pg2dk419drg](https://apps.microsoft.com/detail/9pg2dk419drg)
+
+If only some .webp files fail (often images saved from websites), the file may really be an AVIF or JPEG with a .webp name. Fly 2.8.0 and later detect this and open the file anyway. See [issue #252](https://github.com/riyasy/FlyPhotos/issues/252).
