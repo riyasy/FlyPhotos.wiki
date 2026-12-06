@@ -246,3 +246,36 @@ Version 2.8.0 is the last regular release that runs on these CPUs. If you need a
 
 See [issue #287](https://github.com/riyasy/FlyPhotos/issues/287) for details.
 
+---
+
+## 13. Fly crashes, freezes or behaves oddly, and the developer cannot reproduce it
+
+Some third-party tools hook into other apps' windows or graphics. A few have caused problems in Fly before. If Fly misbehaves only on your PC, check these first.
+
+### On-screen overlays (RivaTuner, NVIDIA, Discord, Steam, Xbox Game Bar)
+
+**RivaTuner Statistics Server** (installed with MSI Afterburner) draws its overlay by hooking an app's Direct3D swap chain. It crashed Fly when the window was resized; see [issue #247](https://github.com/riyasy/FlyPhotos/issues/247).
+
+**Fix:** in RivaTuner, add a profile for `FlyPhotos.exe` and set **Application detection level** to **None**.
+
+Other overlays hook apps the same way: the **NVIDIA overlay** (NVIDIA App / GeForce Experience, Alt+Z), **Discord**, **Steam** and **Xbox Game Bar**. None has been confirmed to break Fly, but if Fly crashes while resizing, maximizing or switching photos, turn them off and try again.
+
+### Antivirus
+
+For one user, Avast delayed Fly's startup by 17 seconds; see [issue #136](https://github.com/riyasy/FlyPhotos/issues/136). If Fly is slow to start or misbehaves, temporarily add an exclusion for the Fly installation folder and test again.
+
+### Window managers (PowerToys FancyZones, DisplayFusion, AltSnap…)
+
+For one user, Fly started in a normal window even though it was set to start maximized or full screen. A zone-snapping window manager was moving Fly's window right after launch. Closing the tool fixed it. Exclude `FlyPhotos.exe` in the tool, or turn off options like "move newly created windows to their last known zone".
+
+### Shell extensions and UI theming tools
+
+If right-clicking inside Fly crashes it, see [question 10](#10-right-clicking-inside-fly-causes-a-crash).
+
+### Reporting a crash
+
+If none of the above helps, raise a ticket on [GitHub](https://github.com/riyasy/FlyPhotos/issues) and include:
+
+- **Event Viewer** → Windows Logs → Application: the **Error** event (ID 1000 or 1026) at the time of the crash. Copy the "Faulting module name" and "Exception code" lines.
+- The log file from `%TEMP%\FlyPhotos\FlyPhotos.log`.
+- What you were viewing: formats, roughly how many megapixels, and how many files in the folder.
