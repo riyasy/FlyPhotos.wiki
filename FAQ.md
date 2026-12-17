@@ -37,6 +37,7 @@ The uninstaller removes the application itself but intentionally leaves your per
 
 You can paste either path directly into the Windows Explorer address bar or the Run dialog (`Win + R`) to open it.
 NOTE : The Store version of Fly always uninstall without leaving a trace.
+NOTE : The portable version (from 2.10.0) keeps everything in the `Data` folder next to `FlyPhotos.exe`. Delete the folder to remove it.
 
 ---
 
@@ -68,7 +69,7 @@ This is the most reliable method when setting defaults for many formats at once.
 The list below covers all formats Fly is registered to handle. If your system has additional WIC codecs installed (e.g. third-party RAW codecs, JPEG XL codecs), Fly can open those formats too even if they are not listed here.
 
 **Common image formats**
-`.jpg` `.jpeg` `.jpe` `.jfif` `.png` `.bmp` `.dib` `.rle` `.gif` `.tif` `.tiff` `.ico` `.icon` `.cur` `.webp` `.svg` `.psd`
+`.jpg` `.jpeg` `.jpe` `.jfif` `.png` `.bmp` `.dib` `.rle` `.gif` `.tif` `.tiff` `.ico` `.icon` `.cur` `.webp` `.svg` `.psd` `.pdf`
 
 **HEIF / AVIF family**
 `.heic` `.heif` `.hif` `.heics` `.heifs` `.avci` `.avcs` `.avif` `.avifs`
@@ -77,13 +78,13 @@ The list below covers all formats Fly is registered to handle. If your system ha
 `.jxl` `.jxr` `.wdp` `.dds`
 
 **RAW camera formats**
-`.arw` `.cr2` `.cr3` `.crw` `.dng` `.nef` `.nrw` `.orf` `.ori` `.raf` `.raw` `.rw2` `.rwl`
+`.arw` `.cr2` `.cr3` `.crm` `.crw` `.dng` `.nef` `.nrw` `.orf` `.ori` `.raf` `.raw` `.rw2` `.rwl`
 `.3fr` `.ari` `.bay` `.cap` `.dcs` `.dcr` `.drf` `.eip` `.erf` `.fff` `.iiq` `.k25` `.kdc`
-`.mef` `.mos` `.mrw` `.pef` `.ptx` `.pxn` `.sr2` `.srf` `.srw` `.x3f`
+`.mef` `.mos` `.mrw` `.pef` `.ptx` `.pxn` `.qtk` `.sr2` `.srf` `.srw`
 
 **Specialist / ImageMagick formats**
 `.exr` `.hdr` `.tga` `.pct` `.pict` `.pcx` `.dpx` `.cin` `.qoi` `.sgi` `.rgb` `.rgba`
-`.pbm` `.pgm` `.ppm` `.pnm` `.pam` `.pfm` `.pix` `.ras` `.sun` `.ff`
+`.pbm` `.pgm` `.ppm` `.pnm` `.pam` `.pfm` `.pix` `.ras` `.sun` `.ff` `.exif` `.fits`
 
 ---
 
@@ -117,7 +118,7 @@ If Fly is already installed and you want to add or remove this entry, uninstall 
 
 ### Step 1 — Check if the format is supported
 
-Open Fly's **Settings** and go to the **second tab** (Codecs / Formats). Check whether your file's format is listed as supported.
+Open Fly's **Settings** and go to **Codecs**. Check whether your file's format is listed as supported.
 
 **If the format is supported** but the image still does not display, please raise a ticket on [GitHub](https://github.com/riyasy/FlyPhotos/issues) or send a mail to [ryftools@outlook.com](mailto:ryftools@outlook.com) with details.
 
@@ -163,15 +164,14 @@ Download **Raw Image Extensions** from the Microsoft Store:
 
 ## 8. HE/HE* Nikon NEF RAW files from Nikon Zf, Z8 etc. are not displaying correctly
 
-This is a known limitation with these files. The camera writes a proprietary high-efficiency compressed RAW format that generic decoders cannot fully decode.
+**From version 2.10.0, Fly opens these files directly.** It reads RAW files with LibRaw, which decodes Nikon's high-efficiency (HE/HE*) compression. No codec is needed.
 
-**Your options in Fly:**
+**On older versions of Fly**, these files could not be fully decoded. Your options there:
 
-1. **Use the embedded preview** — Fly extracts the full-quality JPEG embedded inside the RAW file. This is fast and reliable.
-   To make sure Fly uses the embedded JPEG rather than attempting to decode the raw data, open **Settings → General tab → Advanced section** and turn off the **Decode Camera RAW** toggle.
-2. **Install the official Nikon NEF codec for Windows** — Note that even with the codec installed, the rendered image is typically identical to the embedded JPEG, so the practical difference is minimal.
+1. **Use the embedded preview** — Fly extracts the full-quality JPEG embedded inside the RAW file. Turn off the **Decode Camera RAW** toggle in Settings so Fly uses it.
+2. **Install the official Nikon NEF codec for Windows** — the rendered image is typically identical to the embedded JPEG, so the practical difference is minimal.
 
-### Install the Nikon NEF Codec
+### Install the Nikon NEF Codec (older versions only)
 
 Download directly from Nikon:
 [S-NEFCDC-013104WF-ALLIN-ALL___.exe](https://download.nikonimglib.com/archive7/5BLiL00geYdA06vPEVw70TjsbQ23/S-NEFCDC-013104WF-ALLIN-ALL___.exe)
@@ -185,7 +185,7 @@ Community discussion on this topic:
 
 ## 9. Fly is using more memory than expected. How do I reduce it?
 
-Fly pre-loads photos before and after the currently viewed image into memory so navigation feels instant. You can reduce how many are kept by adjusting the cache sizes in **Settings → General tab → Caching** section.
+Fly pre-loads photos before and after the currently viewed image into memory so navigation feels instant. You can reduce how many are kept by adjusting the cache sizes in **Settings → Caching**.
 
 There are two sliders:
 
@@ -279,16 +279,3 @@ If none of the above helps, raise a ticket on [GitHub](https://github.com/riyasy
 - **Event Viewer** → Windows Logs → Application: the **Error** event (ID 1000 or 1026) at the time of the crash. Copy the "Faulting module name" and "Exception code" lines.
 - The log file from `%TEMP%\FlyPhotos\FlyPhotos.log`.
 - What you were viewing: formats, roughly how many megapixels, and how many files in the folder.
-
----
-
-## 14. WebP images show "Invalid File" but other formats open fine
-
-Fly opens WebP through Windows' own WebP codec. On some PCs that codec is missing, often on work computers where the Microsoft Store is restricted. Every .webp then shows "Invalid File" while JPEG, PNG and other formats still open. See [issue #159](https://github.com/riyasy/FlyPhotos/issues/159) and [issue #249](https://github.com/riyasy/FlyPhotos/issues/249).
-
-**Check:** open the same file in the Microsoft Photos app. If Photos can't open it either, the codec is missing.
-
-**Fix:** install the **WebP Image Extension** from the Microsoft Store:
-[https://apps.microsoft.com/detail/9pg2dk419drg](https://apps.microsoft.com/detail/9pg2dk419drg)
-
-If only some .webp files fail (often images saved from websites), the file may really be an AVIF or JPEG with a .webp name. Fly 2.8.0 and later detect this and open the file anyway. See [issue #252](https://github.com/riyasy/FlyPhotos/issues/252).
